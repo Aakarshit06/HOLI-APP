@@ -1,0 +1,233 @@
+:root {
+  color-scheme: light;
+  --glass-bg: rgba(14, 18, 35, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.24);
+  --text-main: #ffffff;
+  --shadow: 0 18px 56px rgba(0, 0, 0, 0.42);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  overflow: hidden;
+  font-family: "Sora", sans-serif;
+}
+
+.app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(130deg, #742657, #8a6a1c, #15586a, #4d2f7a);
+  background-size: 280% 280%;
+  animation: holi-gradient 14s ease infinite;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 12% 15%, rgba(255, 118, 190, 0.26), transparent 36%),
+    radial-gradient(circle at 80% 22%, rgba(255, 222, 112, 0.2), transparent 34%),
+    radial-gradient(circle at 58% 84%, rgba(132, 95, 255, 0.2), transparent 42%),
+    linear-gradient(180deg, rgba(4, 6, 14, 0.45), rgba(4, 6, 14, 0.52));
+  pointer-events: none;
+}
+
+.celebration-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-panel {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(94vw, 700px);
+  max-height: 90vh;
+  padding: 1.2rem;
+  border-radius: 24px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow);
+  color: var(--text-main);
+  text-align: center;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.hero-panel h1 {
+  margin: 0;
+  font-family: "Baloo 2", cursive;
+  font-size: clamp(2.3rem, 8vw, 5rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  background: linear-gradient(90deg, #fff, #ffe9a6, #d7fbff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 26px rgba(255, 255, 255, 0.42), 0 6px 24px rgba(0, 0, 0, 0.5);
+}
+
+.hero-panel p {
+  margin: 0.55rem 0 1rem;
+  font-size: clamp(0.95rem, 2.2vw, 1.25rem);
+  opacity: 1;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5);
+}
+
+.rainbow-letter {
+  display: inline-block;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.42);
+}
+
+.wish-video-block {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  margin-top: 0.3rem;
+}
+
+.wish-video-btn {
+  padding: 0.5rem 0.95rem;
+  font-size: 0.86rem;
+}
+
+.wish-video-wrap {
+  width: min(92vw, 460px);
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(0, 0, 0, 0.32);
+  overflow: hidden;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+}
+
+.wish-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 300px;
+}
+
+.controls {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 0.9rem;
+}
+
+.controls-top-left {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  left: max(12px, env(safe-area-inset-left));
+  z-index: 8;
+  margin: 0;
+  gap: 0.4rem;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  padding: 0.6rem 1rem;
+  font-weight: 700;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 20px rgba(8, 10, 45, 0.34);
+  transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(8, 10, 45, 0.3), 0 0 14px rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.24);
+}
+
+@keyframes holi-gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@media (max-width: 640px) {
+  .hero-panel {
+    width: calc(100vw - 16px);
+    max-height: calc(100vh - 24px);
+    padding: 0.9rem;
+    border-radius: 18px;
+  }
+
+  button {
+    padding: 0.52rem 0.84rem;
+    font-size: 0.9rem;
+  }
+
+  .hero-panel h1 {
+    font-size: clamp(2rem, 11vw, 3.2rem);
+  }
+
+  .hero-panel p {
+    font-size: clamp(0.9rem, 3.4vw, 1.05rem);
+    line-height: 1.4;
+  }
+
+  .icon-btn {
+    width: 42px;
+    height: 42px;
+    font-size: 1.05rem;
+  }
+
+  .wish-video-wrap {
+    width: min(94vw, 420px);
+  }
+
+  .wish-video {
+    max-height: 38vh;
+  }
+}
+
+@media (max-width: 420px) {
+  .hero-panel {
+    padding: 0.8rem;
+    border-radius: 16px;
+  }
+
+  .wish-video-btn {
+    width: 100%;
+    max-width: 220px;
+  }
+}
